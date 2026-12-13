@@ -75,6 +75,22 @@ export const projects: Project[] = [
     gradient: "from-cyan-500 to-blue-600",
     featured: true,
   },
+  {
+    slug: "task-scheduler",
+    title: "Task Scheduler Bot",
+    dateRange: "Feb 2025 – Mar 2025",
+    subtitle: "Python, Telegram Bot API, SQLite",
+    summary:
+      "A Telegram personal-assistant bot that manages to-do tasks and sends scheduled reminders in your local time zone.",
+    tags: ["Python", "Telegram Bot API", "SQLite"],
+    bullets: [
+      <>Built a <H>Telegram personal-assistant bot</H> that adds, lists, and deletes to-do tasks through multi-step conversation flows.</>,
+      <>Implemented <H>scheduled reminders with a job queue</H> and stored tasks in <H>SQLite</H>, saving times in UTC and converting them to local time zones.</>,
+    ],
+    links: [{ label: "Source", href: "https://github.com/NHXHxD/task-scheduler" }],
+    initials: "TS",
+    gradient: "from-sky-500 to-indigo-600",
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
