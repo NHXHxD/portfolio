@@ -38,6 +38,22 @@ function H({ children }: { children: ReactNode }) {
 // Set `featured: true` to also show it on the home page.
 export const projects: Project[] = [
   {
+    slug: "prime",
+    title: "PRIME",
+    dateRange: "Sep 2026 – Present",
+    subtitle: "Next.js, TypeScript, Three.js, Supabase, PWA",
+    summary:
+      "A single-player life-simulation web game where you compete with an autonomous ideal version of yourself, with a Three.js home scene, focus timer, and reward shop.",
+    tags: ["Next.js", "TypeScript", "Three.js", "Supabase", "PWA"],
+    bullets: [
+      <>Building a <H>single-player life-simulation web game</H> where users compete with an autonomous ideal version of themselves, rendered in a <H>Three.js</H> home scene with a live timeline, duel score, and focus timer.</>,
+      <>Designed a <H>deterministic simulation</H> with offline-first persistence, an idempotent sync outbox, and <H>Supabase</H>-backed profiles, rewards, and schedules, shipped as an installable <H>PWA</H>.</>,
+    ],
+    links: [],
+    initials: "P",
+    gradient: "from-violet-500 to-fuchsia-600",
+  },
+  {
     slug: "speech-to-text-video-player",
     title: "Speech-to-Text Server and Subtitled Video Player",
     dateRange: "Sep 2026 – Nov 2026",
