@@ -38,6 +38,22 @@ function H({ children }: { children: ReactNode }) {
 // Set `featured: true` to also show it on the home page.
 export const projects: Project[] = [
   {
+    slug: "speech-to-text-video-player",
+    title: "Speech-to-Text Server and Subtitled Video Player",
+    dateRange: "Sep 2026 – Nov 2026",
+    subtitle: "Java, Spring Boot, Concurrency, OpenAI API",
+    summary:
+      "A Spring Boot speech-to-text service, extended to burn live subtitles into a Java video player by transcribing audio chunks concurrently.",
+    tags: ["Java", "Spring Boot", "Concurrency", "REST API", "OpenAI API"],
+    bullets: [
+      <>Built a <H>Spring Boot speech-to-text service</H> that records audio in the browser and transcribes it server-side, with admin REST endpoints and <H>thread-safe runtime statistics</H>.</>,
+      <>Extended a Java video player to <H>burn live subtitles into playback</H>, cutting audio into chunks and transcribing them concurrently through the same server.</>,
+    ],
+    links: [],
+    initials: "CC",
+    gradient: "from-rose-500 to-red-600",
+  },
+  {
     slug: "coderecall",
     title: "CodeRecall",
     dateRange: "Jan 2026 – Present",
