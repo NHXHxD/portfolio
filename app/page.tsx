@@ -1,6 +1,7 @@
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExpandableCard } from "@/components/expandable-card";
 import Image from "next/image";
+import Link from "next/link";
 import { featuredProjects } from "@/lib/projects";
 import uofaLogo from "@/uofa.jpg";
 import fptLogo from "@/fpt.png";
@@ -208,6 +209,13 @@ export default function Home() {
                     />
                   ))}
                 </div>
+                <Link
+                  href="/projects"
+                  className="group inline-flex items-center gap-1 self-start text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
+                >
+                  View all projects
+                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
             </section>
 
             {/* Awards Section */}
