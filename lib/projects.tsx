@@ -1,0 +1,80 @@
+import type { ReactNode } from "react";
+import type { StaticImageData } from "next/image";
+import coderecallLogo from "@/coderecall.png";
+
+export type ProjectLink = {
+  label: "Website" | "Source" | "Demo";
+  href: string;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  dateRange: string;
+  /** Short tech line shown on the home page timeline. */
+  subtitle: string;
+  /** One or two sentences for the projects page card. */
+  summary: string;
+  tags: string[];
+  /** Detailed points shown when a home page card is expanded. */
+  bullets: ReactNode[];
+  links: ProjectLink[];
+  /** Cover image for the projects page card. Without one, the card shows a gradient cover. */
+  image?: StaticImageData;
+  /** Small round logo for the home page timeline. */
+  logo?: StaticImageData;
+  initials: string;
+  /** Tailwind gradient classes for the fallback cover and logo. */
+  gradient: string;
+  /** Featured projects appear on the home page. */
+  featured?: boolean;
+};
+
+function H({ children }: { children: ReactNode }) {
+  return <span className="font-medium text-neutral-800 dark:text-neutral-200">{children}</span>;
+}
+
+// Newest first. Add a project here and it appears on /projects.
+// Set `featured: true` to also show it on the home page.
+export const projects: Project[] = [
+  {
+    slug: "coderecall",
+    title: "CodeRecall",
+    dateRange: "Jan 2026 – Present",
+    subtitle: "Next.js, TypeScript, PostgreSQL",
+    summary:
+      "A full-stack spaced repetition platform for coding problems, using a modified FSRS algorithm and confidence-based grading to schedule reviews.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Supabase"],
+    bullets: [
+      <>Built a <H>full-stack spaced repetition platform</H> with a <H>modified FSRS algorithm</H> and confidence-based grading to dynamically optimize review intervals.</>,
+      <>Designed the review workflow around <H>200+ coding problems</H>, balancing retrieval practice, retention targets, and usability for consistent long-term study.</>,
+    ],
+    links: [
+      { label: "Website", href: "https://coderecall-web.vercel.app/" },
+      { label: "Source", href: "https://github.com/NHXHxD/code-recall" },
+    ],
+    logo: coderecallLogo,
+    initials: "CR",
+    gradient: "from-emerald-500 to-cyan-600",
+    featured: true,
+  },
+  {
+    slug: "cinesphere",
+    title: "Cinesphere",
+    dateRange: "Mar 2025 – Jun 2025",
+    subtitle: "Vue.js, Node.js, Express, REST API",
+    summary:
+      "A full-stack movie app to search films, build playlists, and rate movies, with Google OAuth, an admin dashboard, and a MySQL repository layer.",
+    tags: ["Vue.js", "Node.js", "Express", "MySQL", "OAuth"],
+    bullets: [
+      <>Architected a <H>production-ready web application</H>, implementing a <H>modular MVC architecture</H> to decouple business logic, API routes, and data access layers.</>,
+      <>Designed a <H>scalable relational database schema (MySQL)</H> and a custom <H>Repository Pattern abstraction layer</H>, optimizing complex join queries for real-time aggregation.</>,
+    ],
+    links: [{ label: "Source", href: "https://github.com/NHXHxD/cinesphere" }],
+    initials: "CS",
+    gradient: "from-cyan-500 to-blue-600",
+    featured: true,
+  },
+];
+
+export const featuredProjects = projects.filter((p) => p.featured);

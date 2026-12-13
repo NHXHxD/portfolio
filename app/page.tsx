@@ -1,9 +1,9 @@
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ExpandableCard } from "@/components/expandable-card";
 import Image from "next/image";
+import { featuredProjects } from "@/lib/projects";
 import uofaLogo from "@/uofa.jpg";
 import fptLogo from "@/fpt.png";
-import coderecallLogo from "@/coderecall.png";
 import optiverLogo from "@/optiver.jpeg";
 import janeStreetLogo from "@/js.jpeg";
 
@@ -188,31 +188,25 @@ export default function Home() {
             <section id="projects" className="flex flex-col gap-8 scroll-mt-8">
                 <h2 className="text-xl font-bold">Projects</h2>
                 <div className="relative border-l border-neutral-200 dark:border-neutral-800 ml-3 space-y-8">
-                  {/* CodeRecall */}
-                  <ExpandableCard
-                    logo={<Image src={coderecallLogo} alt="CodeRecall" className="w-8 h-8 rounded-full object-cover" />}
-                    title="CodeRecall"
-                    subtitle="Next.js, TypeScript, PostgreSQL"
-                    dateRange="Jan 2026 – Present"
-                    link="https://coderecall-web.vercel.app/"
-                    bullets={[
-                      <>Built a <span className="font-medium text-neutral-800 dark:text-neutral-200">full-stack spaced repetition platform</span> with a <span className="font-medium text-neutral-800 dark:text-neutral-200">modified FSRS algorithm</span> and confidence-based grading to dynamically optimize review intervals.</>,
-                      <>Designed the review workflow around <span className="font-medium text-neutral-800 dark:text-neutral-200">200+ coding problems</span>, balancing retrieval practice, retention targets, and usability for consistent long-term study.</>,
-                    ]}
-                  />
-
-                  {/* Cinesphere */}
-                  <ExpandableCard
-                    logo={<div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-sm font-bold">CS</div>}
-                    title="Cinesphere"
-                    subtitle="Vue.js, Node.js, Express, REST API"
-                    link="https://github.com/NHXHxD/cinesphere"
-                    dateRange="Mar 2025 – Jun 2025"
-                    bullets={[
-                      <>Architected a <span className="font-medium text-neutral-800 dark:text-neutral-200">production-ready web application</span>, implementing a <span className="font-medium text-neutral-800 dark:text-neutral-200">modular MVC architecture</span> to decouple business logic, API routes, and data access layers.</>,
-                      <>Designed a <span className="font-medium text-neutral-800 dark:text-neutral-200">scalable relational database schema (MySQL)</span> and a custom <span className="font-medium text-neutral-800 dark:text-neutral-200">Repository Pattern abstraction layer</span>, optimizing complex join queries for real-time aggregation.</>,
-                    ]}
-                  />
+                  {featuredProjects.map((project) => (
+                    <ExpandableCard
+                      key={project.slug}
+                      logo={
+                        project.logo ? (
+                          <Image src={project.logo} alt={project.title} className="w-8 h-8 rounded-full object-cover" />
+                        ) : (
+                          <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${project.gradient} flex items-center justify-center text-white text-sm font-bold`}>
+                            {project.initials}
+                          </div>
+                        )
+                      }
+                      title={project.title}
+                      subtitle={project.subtitle}
+                      dateRange={project.dateRange}
+                      link={project.links[0]?.href}
+                      bullets={project.bullets}
+                    />
+                  ))}
                 </div>
             </section>
 
