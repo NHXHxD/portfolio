@@ -91,6 +91,22 @@ export const projects: Project[] = [
     initials: "TS",
     gradient: "from-sky-500 to-indigo-600",
   },
+  {
+    slug: "exercise-assist",
+    title: "ExerciseAssist",
+    dateRange: "Sep 2024 – Oct 2024",
+    subtitle: "C++, Object-Oriented Design, Make",
+    summary:
+      "A command-line learning app that turns study material into multiple-choice, timed, true/false, and fill-in-the-blank exercises, with achievements.",
+    tags: ["C++", "OOP", "Make"],
+    bullets: [
+      <>Built a <H>command-line learning app</H> that turns study material into multiple-choice, timed multiple-choice, true/false, and fill-in-the-blank exercises.</>,
+      <>Designed an <H>object-oriented class hierarchy</H> with an abstract Exercise base class and polymorphic exercise types, plus achievements and save/load of user progress.</>,
+    ],
+    links: [{ label: "Source", href: "https://github.com/NHXHxD/exercise-assist" }],
+    initials: "EA",
+    gradient: "from-emerald-500 to-teal-600",
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
